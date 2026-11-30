@@ -19,7 +19,7 @@ const menuData = {
     { name: 'СЕКС ON ЗЕ БІЧ', desc: 'ГОРІЛКА / ПЕРСИКОВИЙ ЛІКЕР / АПЕЛЬСИНОВИЙ СІК / СІК ЖУРАВЛИНИ', volume: '200 мл', price: '120 ₴', img: 'img/sex_on_the_beach.jpg', strength: 1 },
     { name: 'ROSO TONIC', desc: 'ЧЕРВОНИЙ ВЕРМУТ / ТОНІК / АПЕЛЬСИН', volume: '200 МЛ', price: '120 ₴', img: 'img/roso_tonic.jpg', strength: 1 },
     { name: 'CUBA LIBRE', desc: 'ЗОЛОТИЙ РОМ/ COCA COLA/ ЛАЙМ', volume: '150 мл', price: '120 ₴', img: 'img/cuba_libre.jpg', strength: 2 },
-    { name: 'КРИВАВА МЕРІ', desc: 'ТОМАТНИЙ СІК/ ГОРІЛКА/ ТАБАСКО/ ВУСТРСЬКИЙ СОУС/ ЛАЙМ', volume: '150 мл', price: '120 ₴', img: 'img/krivava_meri.jpg', strength: 1 },
+    { name: 'КРИВАВА МЕРІ', desc: 'ТОМАТНИЙ СІК/ ГОРІЛКА/ ТАБАСКО/ ВУСТЕРСЬКИЙ СОУС/ ЛАЙМ', volume: '150 мл', price: '120 ₴', img: 'img/krivava_meri.jpg', strength: 1 },
     { name: 'СИНІЙ КАМІКАДЗЕ', desc: 'ГОРІЛКА/ ЛИМОННИЙ СІК/ BLUE CURASAO', volume: '150 мл', price: '100 ₴', img: 'img/siniy_kamikadze.jpg', strength: 2 },
     { name: 'АНАСТЕЙША', desc: 'БІЛИЙ РОМ/ SPRITE/ ЛИМОННИЙ СІК/ BLUE CERASAO', volume: '300 мл', price: '180 ₴', img: 'img/anastasia.jpg', strength: 1 }
   ],
