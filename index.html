@@ -36,6 +36,14 @@
       --status-closed: #8a8884;
     }
 
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+
     * { box-sizing: border-box; }
 
     html {
@@ -890,6 +898,7 @@
     "url": "https://rockhatabar.github.io/",
     "menu": "https://rockhatabar.github.io/",
     "acceptsReservations": true,
+    "priceRange": "40–260 ₴",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "вул. Захисників Миколаєва 38/1",
@@ -969,6 +978,7 @@
   </script>
 </head>
 <body id="top">
+  <h1 class="visually-hidden">ROCK HATA (Рок Хата) — рок-бар з живою музикою та джем-сейшенами у Миколаєві</h1>
 
   <nav class="navbar">
     <a class="tg-channel-btn"
