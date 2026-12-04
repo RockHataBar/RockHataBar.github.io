@@ -769,6 +769,16 @@
     }
 
     /* ================= КНОПКА ЗВОРОТНОГО ЗВ'ЯЗКУ ================= */
+    .site-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      padding: 28px 16px 110px;
+    }
+    .site-links a {
+      color: var(--gold, #e6b93e); text-decoration: none; font-size: 14px;
+      border: 1px solid rgba(230, 185, 62, 0.35); border-radius: 999px; padding: 8px 14px;
+    }
+    .site-links a:hover { background: rgba(230, 185, 62, 0.12); }
+
     .feedback-btn {
       position: fixed;
       right: 16px;
@@ -927,54 +937,65 @@
   </script>
 
   <!--
-    ПОДІЯ ДЛЯ GOOGLE: розмітка поточного анонсу, щоб концерт міг потрапити
-    в блок подій у пошуку Google. Оновлюйте разом із банером анонсу нижче:
-    name, startDate/endDate (формат РРРР-ММ-ДДTГГ:ХХ+02:00 взимку,
-    +03:00 влітку), description, performer, ціну в offers і url поста.
-    Після дати події блок можна видалити або замінити наступною подією.
+    ПОДІЇ ДЛЯ GOOGLE: джем-сейшени найближчих суботи й неділі. Дати
+    рахуються самі, тож розмітка не застаріває. Щоб додати концерт —
+    допишіть ще один об'єкт у масив events нижче (name, startDate, endDate,
+    description, price) за зразком джемів.
   -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MusicEvent",
-    "name": "Halloween Night Live у Rock Hata",
-    "description": "Костюмована вечірка з живою музикою: Bulrush, RottenMayer та Bloom Of Inhul.",
-    "startDate": "2026-10-31T19:00+02:00",
-    "endDate": "2026-10-31T23:00+02:00",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "image": "https://rockhatabar.github.io/img/announce.jpg?v=20261021",
-    "location": {
-      "@type": "BarOrPub",
-      "@id": "https://rockhatabar.github.io/#bar",
-      "name": "ROCK HATA",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "вул. Захисників Миколаєва 38/1",
-        "addressLocality": "Миколаїв",
-        "postalCode": "54000",
-        "addressCountry": "UA"
+  <script>
+    (function () {
+      function nextDay(dow) {
+        var d = new Date();
+        d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7));
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
-    },
-    "performer": [
-      { "@type": "MusicGroup", "name": "Bulrush" },
-      { "@type": "MusicGroup", "name": "RottenMayer" },
-      { "@type": "MusicGroup", "name": "Bloom Of Inhul" }
-    ],
-    "organizer": {
-      "@type": "Organization",
-      "name": "ROCK HATA",
-      "url": "https://rockhatabar.github.io/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "250",
-      "priceCurrency": "UAH",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.instagram.com/rockhata.bar/p/DehaMufx-dm/",
-      "validFrom": "2026-10-15T00:00+03:00"
-    }
-  }
+      function tz(date) {
+        // зимовий час +02:00, літній +03:00 (Europe/Kyiv)
+        var m = /GMT([+-]\d+)/.exec(new Date(date + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'Europe/Kyiv', timeZoneName: 'shortOffset' }));
+        var h = m ? parseInt(m[1], 10) : 2;
+        return '+' + String(h).padStart(2, '0') + ':00';
+      }
+      var place = {
+        '@type': 'BarOrPub',
+        '@id': 'https://rockhatabar.github.io/#bar',
+        'name': 'ROCK HATA',
+        'address': {
+          '@type': 'PostalAddress',
+          'streetAddress': 'вул. Захисників Миколаєва 38/1',
+          'addressLocality': 'Миколаїв',
+          'postalCode': '54000',
+          'addressCountry': 'UA'
+        }
+      };
+      var sat = nextDay(6), sun = nextDay(0);
+      var events = [
+        { name: 'Молодіжний джем-сейшн у ROCK HATA', date: sat, description: 'Джем-сейшн для молодих музикантів і початківців. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' },
+        { name: 'Класичний джем-сейшн у ROCK HATA', date: sun, description: 'Недільний джем-сейшн: рок і все, що зіграємо разом. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' }
+      ];
+      var data = events.map(function (e) {
+        var z = tz(e.date);
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'MusicEvent',
+          'name': e.name,
+          'description': e.description,
+          'startDate': e.date + 'T18:00' + z,
+          'endDate': e.date + 'T23:00' + z,
+          'eventStatus': 'https://schema.org/EventScheduled',
+          'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+          'isAccessibleForFree': true,
+          'image': 'https://rockhatabar.github.io/img/jam.jpg',
+          'url': 'https://rockhatabar.github.io/jam.html',
+          'location': place,
+          'organizer': { '@type': 'Organization', 'name': 'ROCK HATA', 'url': 'https://rockhatabar.github.io/' },
+          'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'UAH', 'availability': 'https://schema.org/InStock', 'url': 'https://rockhatabar.github.io/jam.html' }
+        };
+      });
+      var el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.textContent = JSON.stringify(data);
+      document.head.appendChild(el);
+    })();
   </script>
 </head>
 <body id="top">
@@ -1022,6 +1043,8 @@
       РРРР-ММ-ДД — дата самої події, окремо від тексту в .announce-datetime).
       Банер сам зникне, коли настане наступний день після цієї дати. Клік по
       банеру відкриває афішу на весь екран з кнопками «Перейти»/«Закрити».
+      Зараз у банері постійний анонс джемів (без data-event-date — тому не
+      зникає). Для разової події додайте data-event-date="РРРР-ММ-ДД".
       Щоб приховати банер прямо зараз — додайте style="display:none" до <button class="announce-banner">.
       Картинка кешується браузером за іменем файлу — щоб нова афіша одразу
       підмінила стару в усіх відвідувачів, разом із заміною файлу щоразу
@@ -1029,15 +1052,14 @@
       menu-data.js).
     -->
     <button type="button" class="announce-banner"
-       data-href="https://www.instagram.com/p/DehaMufx-dm/?dlrf=Y3hnNm11OTdueHI4"
-       data-event-date="2026-10-31"
+       data-href="jam.html"
        onclick="openAnnounceModal(this)"
-       aria-label="Анонс події Halloween: відкрити афішу">
-      <img src="img/announce.jpg?v=20261021" alt="Анонс: Halloween">
+       aria-label="Джем-сейшн щосуботи й щонеділі о 18:00: відкрити афішу">
+      <img src="img/jam.jpg?v=20261204" alt="Афіша: джем-сейшн у ROCK HATA щосуботи й щонеділі о 18:00, вхід вільний">
       <div class="announce-text">
-        <span class="announce-label">Анонс</span>
-        <span class="announce-title">Halloween</span>
-        <span class="announce-datetime">31.10 19:00</span>
+        <span class="announce-label">Щотижня</span>
+        <span class="announce-title">Джем-сейшн</span>
+        <span class="announce-datetime">сб і нд 18:00</span>
       </div>
     </button>
 
@@ -1134,6 +1156,14 @@
       <div class="items-list" id="menu-extras"></div>
     </section>
   </div>
+
+  <footer class="site-links">
+    <a href="jam.html">Джем-сейшн сб і нд</a>
+    <a href="stage.html">Виступити в нас</a>
+    <a href="https://www.instagram.com/rockhata.bar/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/rockhata/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://t.me/+ucsSuHhXJedjZjAy" target="_blank" rel="noopener">Telegram</a>
+  </footer>
 
   <div id="modal" onclick="this.style.display='none'; document.body.style.overflow='auto'">
     <img id="modal-img" src="" alt="View">
