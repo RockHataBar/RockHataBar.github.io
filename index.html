@@ -937,23 +937,31 @@
   </script>
 
   <!--
-    ПОДІЇ ДЛЯ GOOGLE: джем-сейшени найближчих суботи й неділі. Дати
-    рахуються самі, тож розмітка не застаріває. Щоб додати концерт —
-    допишіть ще один об'єкт у масив events нижче (name, startDate, endDate,
-    description, price) за зразком джемів.
+    ПОДІЇ ДЛЯ GOOGLE: джем-сейшени на 4 тижні вперед (кожна субота й неділя).
+    Дати рахуються самі за київським часом, тож розмітка не застаріває, навіть
+    якщо Google довго не переглядає сторінку. Минулі дні відкидаються.
+    Щоб додати разовий концерт — допишіть об'єкт у масив extra нижче, напр.:
+    { name: 'Концерт гурту …', date: '2026-12-19', start: '19:00', end: '23:00',
+      description: '…', price: 200 }   (price: 0 або без price — вхід вільний)
   -->
   <script>
     (function () {
-      function nextDay(dow) {
-        var d = new Date();
-        d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7));
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var TZ = 'Europe/Kyiv', WEEKS = 4, DAY = 864e5;
+      try { new Intl.DateTimeFormat('en-US', { timeZone: TZ }); } catch (e) { TZ = 'Europe/Kiev'; }
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function ymd(d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+      function kyivToday() {
+        // сьогоднішня дата в Києві — незалежно від часового поясу браузера чи робота Google
+        var p = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        return new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
       }
       function tz(date) {
-        // зимовий час +02:00, літній +03:00 (Europe/Kyiv)
-        var m = /GMT([+-]\d+)/.exec(new Date(date + 'T12:00:00Z').toLocaleString('en-US', { timeZone: 'Europe/Kyiv', timeZoneName: 'shortOffset' }));
+        // зимовий час +02:00, літній +03:00
+        var m = /GMT([+-]\d+)/.exec(new Date(date + 'T12:00:00Z').toLocaleString('en-US', { timeZone: TZ, timeZoneName: 'shortOffset' }));
         var h = m ? parseInt(m[1], 10) : 2;
-        return '+' + String(h).padStart(2, '0') + ':00';
+        return '+' + pad(h) + ':00';
       }
       var place = {
         '@type': 'BarOrPub',
@@ -967,28 +975,43 @@
           'addressCountry': 'UA'
         }
       };
-      var sat = nextDay(6), sun = nextDay(0);
-      var events = [
-        { name: 'Молодіжний джем-сейшн у ROCK HATA', date: sat, description: 'Джем-сейшн для молодих музикантів і початківців. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' },
-        { name: 'Класичний джем-сейшн у ROCK HATA', date: sun, description: 'Недільний джем-сейшн: рок і все, що зіграємо разом. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' }
-      ];
+      // джеми: 6 — субота, 0 — неділя
+      var jams = {
+        6: { name: 'Молодіжний джем-сейшн у ROCK HATA', description: 'Джем-сейшн для молодих музикантів і початківців. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' },
+        0: { name: 'Класичний джем-сейшн у ROCK HATA', description: 'Недільний джем-сейшн: рок і все, що зіграємо разом. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' }
+      };
+      // разові концерти (див. коментар вище)
+      var extra = [];
+      // дати, коли джему не буде, напр. ['2026-12-27']
+      var skip = [];
+
+      var today = kyivToday(), todayStr = ymd(today), now = Date.now(), events = [];
+      for (var i = 0; i < WEEKS * 7; i++) {
+        var d = new Date(today.getTime() + i * DAY), jam = jams[d.getUTCDay()];
+        if (jam && skip.indexOf(ymd(d)) < 0) events.push({ name: jam.name, description: jam.description, date: ymd(d), start: '18:00', end: '23:00', url: 'https://rockhatabar.github.io/jam.html', image: 'https://rockhatabar.github.io/img/jam.jpg' });
+      }
+      events = events.concat(extra).filter(function (e) {
+        return Date.parse(e.date + 'T' + (e.end || '23:00') + ':00' + tz(e.date)) > now; // ще не закінчилась
+      }).sort(function (a, b) { return (a.date + (a.start || '18:00')) < (b.date + (b.start || '18:00')) ? -1 : 1; });
+      if (!events.length) return;
+
       var data = events.map(function (e) {
-        var z = tz(e.date);
+        var z = tz(e.date), price = +e.price || 0;
         return {
           '@context': 'https://schema.org',
           '@type': 'MusicEvent',
           'name': e.name,
           'description': e.description,
-          'startDate': e.date + 'T18:00' + z,
-          'endDate': e.date + 'T23:00' + z,
+          'startDate': e.date + 'T' + (e.start || '18:00') + z,
+          'endDate': e.date + 'T' + (e.end || '23:00') + z,
           'eventStatus': 'https://schema.org/EventScheduled',
           'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-          'isAccessibleForFree': true,
-          'image': 'https://rockhatabar.github.io/img/jam.jpg',
-          'url': 'https://rockhatabar.github.io/jam.html',
+          'isAccessibleForFree': !price,
+          'image': e.image || 'https://rockhatabar.github.io/img/og-image.jpg',
+          'url': e.url || 'https://rockhatabar.github.io/',
           'location': place,
           'organizer': { '@type': 'Organization', 'name': 'ROCK HATA', 'url': 'https://rockhatabar.github.io/' },
-          'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'UAH', 'availability': 'https://schema.org/InStock', 'url': 'https://rockhatabar.github.io/jam.html' }
+          'offers': { '@type': 'Offer', 'price': String(price), 'priceCurrency': 'UAH', 'availability': 'https://schema.org/InStock', 'validFrom': todayStr + 'T00:00' + tz(todayStr), 'url': e.url || 'https://rockhatabar.github.io/' }
         };
       });
       var el = document.createElement('script');
