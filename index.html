@@ -983,9 +983,13 @@
         0: { name: 'Класичний джем-сейшн у ROCK HATA', description: 'Недільний джем-сейшн: рок і все, що зіграємо разом. Барабани, комбіки й мікрофон уже на сцені. Вхід вільний.' }
       };
       // разові концерти (див. коментар вище)
-      var extra = [];
+      var extra = [
+        { name: 'JAPAN або пропав — вечірка в ROCK HATA', date: '2026-12-12', start: '19:00', end: '23:00',
+          description: 'Справжній японський вайб та ломані ритми: 80% drum&bass, 20% happy hardcore. А також сюрприз для всіх, хто наважиться прийти. Вхід 100 грн.',
+          price: 100, image: 'https://rockhatabar.github.io/img/japan-1212.jpg', url: 'https://rockhatabar.github.io/' }
+      ];
       // дати, коли джему не буде, напр. ['2026-12-27']
-      var skip = [];
+      var skip = ['2026-12-12']; // 12.12 замість молодіжного джему — вечірка JAPAN
 
       var today = kyivToday(), todayStr = ymd(today), now = Date.now(), events = [];
       for (var i = 0; i < WEEKS * 7; i++) {
@@ -1591,6 +1595,41 @@
         subnav.style.top = getHeaderOffset() + 'px';
       });
     }
+
+    // РАЗОВИЙ АНОНС поверх постійного банера джемів: до дати події включно
+    // (за київським часом) банер показує цю афішу, з наступного дня сам
+    // повертається до джемів. Для нової події замініть поля нижче й поставте
+    // нову картинку з новим ?v=; щоб вимкнути — const ONE_OFF = null.
+    const ONE_OFF = {
+      date: '2026-12-12',
+      href: 'https://www.instagram.com/p/DgqBccPRJ2m/',
+      img: 'img/japan-1212.jpg?v=20261208',
+      alt: 'Афіша: JAPAN або пропав — вечірка в ROCK HATA 12.12 о 19:00, вхід 100 грн',
+      label: 'Субота 12.12',
+      title: 'JAPAN або пропав',
+      datetime: '19:00 · вхід 100 грн',
+      aria: 'JAPAN або пропав, субота 12.12 о 19:00: відкрити афішу'
+    };
+    (function applyOneOffAnnounce() {
+      const banner = document.querySelector('.announce-banner');
+      if (!banner || !ONE_OFF) return;
+      const opts = { year: 'numeric', month: '2-digit', day: '2-digit' };
+      let today;
+      try {
+        today = new Intl.DateTimeFormat('en-CA', Object.assign({ timeZone: 'Europe/Kyiv' }, opts)).format(new Date());
+      } catch (e) {
+        today = new Intl.DateTimeFormat('en-CA', Object.assign({ timeZone: 'Europe/Kiev' }, opts)).format(new Date());
+      }
+      if (today > ONE_OFF.date) return; // подія минула — лишається банер джемів
+      banner.dataset.href = ONE_OFF.href;
+      banner.setAttribute('aria-label', ONE_OFF.aria);
+      const img = banner.querySelector('img');
+      img.src = ONE_OFF.img;
+      img.alt = ONE_OFF.alt;
+      banner.querySelector('.announce-label').textContent = ONE_OFF.label;
+      banner.querySelector('.announce-title').textContent = ONE_OFF.title;
+      banner.querySelector('.announce-datetime').textContent = ONE_OFF.datetime;
+    })();
 
     // Ховаємо анонс, коли відвідувач починає гортати меню — інакше "липка"
     // шапка з анонсом займає забагато екрана. При поверненні нагору анонс
