@@ -917,32 +917,33 @@
     html[data-style="afisha"] .subgroup-nav.is-stuck {
       background: rgba(10, 10, 11, 0.92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
-    /* На широкому екрані меню вужче за вікно: тло прилиплої панелі продовжуємо тінню
-       на всю ширину. Тінь не займає місця, тож горизонтальної прокрутки не з'являється. */
-    @media (min-width: 768px) {
-      html[data-style="afisha"] .subgroup-nav.is-stuck {
-        box-shadow: 0 0 0 100vmax rgba(10, 10, 11, 0.92); clip-path: inset(0 -100vmax);
-      }
+    /* Від 721px меню вужче за вікно: тло прилиплої панелі продовжуємо тінню на всю ширину.
+       Тінь не займає місця, тож горизонтальної прокрутки не з'являється. */
+    html[data-style="afisha"] .subgroup-nav.is-stuck {
+      box-shadow: 0 0 0 100vmax rgba(10, 10, 11, 0.92); clip-path: inset(0 -100vmax);
     }
     html[data-style="afisha"] .mood-cta {
       border-radius: 4px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 14px;
       text-wrap: balance;
     }
-    html[data-style="afisha"] .section-title { font-size: 19px; font-weight: 600; letter-spacing: 0.24em; color: var(--gold); }
-    /* Пунктир з обох боків починається повною рискою біля тексту. */
+    html[data-style="afisha"] .mood-result-actions button { text-wrap: balance; }
+    /* Розмір заголовка плавно росте від 320 до 480px: на вузьких телефонах довгим назвам
+       («Безалкогольні напої») лишається місце на пунктир, і ширший екран ніде не дає коротший. */
+    html[data-style="afisha"] .section-title {
+      font-weight: 600; color: var(--gold);
+      font-size: clamp(16px, calc(16px + 3 * (100vw - 320px) / 160), 19px);
+      letter-spacing: clamp(1.28px, calc(1.28px + 3.28 * (100vw - 320px) / 160), 4.56px);
+      gap: clamp(10px, calc(10px + 2 * (100vw - 320px) / 160), 12px);
+    }
+    /* Пунктир із рисок по 7px, рівномірно розставлених (space): біля тексту завжди повна
+       риска, а на зовнішньому кінці не лишається обрізків. */
     html[data-style="afisha"] .section-title::before,
-    html[data-style="afisha"] .section-title::after {
-      height: 3px; background: repeating-linear-gradient(90deg, var(--gold) 0 7px, transparent 7px 12px);
-    }
+    html[data-style="afisha"] .section-title::after { height: 3px; }
     html[data-style="afisha"] .section-title::before {
-      background: repeating-linear-gradient(270deg, var(--gold) 0 7px, transparent 7px 12px);
+      background: linear-gradient(90deg, transparent 5px, var(--gold) 5px) right center / 12px 100% space;
     }
-    /* На телефонах довгі заголовки («Безалкогольні напої») лишали від пунктиру 1–2 риски. */
-    @media (max-width: 459px) {
-      html[data-style="afisha"] .section-title { font-size: 17px; letter-spacing: 0.14em; gap: 10px; }
-    }
-    @media (max-width: 340px) {
-      html[data-style="afisha"] .section-title { font-size: 16px; letter-spacing: 0.08em; }
+    html[data-style="afisha"] .section-title::after {
+      background: linear-gradient(90deg, var(--gold) 7px, transparent 7px) left center / 12px 100% space;
     }
     html[data-style="afisha"] .subgroup-chip { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 13px; }
     html[data-style="afisha"] .subgroup-title { font-weight: 600; font-size: 15px; letter-spacing: 0.3em; }
@@ -1480,7 +1481,8 @@
     function closeModal() {
       document.getElementById('modal').style.display = 'none';
       const otherOpen = ['announceModal', 'moodModal'].some(id => document.getElementById(id).style.display === 'flex');
-      document.body.style.overflow = otherOpen ? 'hidden' : 'auto';
+      // '' повертає прокрутку зі стилів (overflow-x: hidden у body), а 'auto' її перебивав.
+      document.body.style.overflow = otherOpen ? 'hidden' : '';
     }
 
     // Клік по банеру анонсу — відкриває афішу на весь екран з кнопками
@@ -1500,7 +1502,7 @@
 
     function closeAnnounceModal() {
       document.getElementById('announceModal').style.display = 'none';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     // ====== Підбір напою за настроєм ======
@@ -1543,7 +1545,7 @@
 
     function closeMoodModal() {
       document.getElementById('moodModal').style.display = 'none';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     function moodShowStep(stepId) {
@@ -1709,7 +1711,10 @@
     // інакше вона або перекриє чіпси категорій, або "провисне".
     function getHeaderOffset() {
       let height = navbarEl ? navbarEl.offsetHeight : 0;
-      if (announceBanner && !announceBanner.classList.contains('collapsed')) {
+      // Віднімаємо поточну висоту банера завжди: і розгорнутого, і посеред анімації
+      // згортання (згорнутий має висоту й відступи 0), інакше між шапкою і липкою
+      // панеллю на мить відкривається щілина.
+      if (announceBanner) {
         const style = getComputedStyle(announceBanner);
         const marginTop = parseFloat(style.marginTop) || 0;
         const marginBottom = parseFloat(style.marginBottom) || 0;
