@@ -933,17 +933,17 @@
       font-weight: 600; color: var(--gold);
       font-size: clamp(16px, calc(16px + 3 * (100vw - 320px) / 160), 19px);
       letter-spacing: clamp(1.28px, calc(1.28px + 3.28 * (100vw - 320px) / 160), 4.56px);
-      gap: clamp(10px, calc(10px + 2 * (100vw - 320px) / 160), 12px);
+      gap: clamp(9px, calc(9px + 2 * (100vw - 320px) / 160), 11px);
     }
     /* Пунктир із рисок по 7px, рівномірно розставлених (space): біля тексту завжди повна
        риска, а на зовнішньому кінці не лишається обрізків. */
     html[data-style="afisha"] .section-title::before,
     html[data-style="afisha"] .section-title::after { height: 3px; }
     html[data-style="afisha"] .section-title::before {
-      background: linear-gradient(90deg, transparent 5px, var(--gold) 5px) right center / 12px 100% space;
+      background: linear-gradient(90deg, transparent 4px, var(--gold) 4px 11px, transparent 11px) right center / 12px 100% space;
     }
     html[data-style="afisha"] .section-title::after {
-      background: linear-gradient(90deg, var(--gold) 7px, transparent 7px) left center / 12px 100% space;
+      background: linear-gradient(90deg, transparent 1px, var(--gold) 1px 8px, transparent 8px) left center / 12px 100% space;
     }
     html[data-style="afisha"] .subgroup-chip { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 13px; }
     html[data-style="afisha"] .subgroup-title { font-weight: 600; font-size: 15px; letter-spacing: 0.3em; }
@@ -1374,7 +1374,7 @@
         <div class="mood-modal-question">Ось що тобі підійде</div>
         <div class="mood-result-list" id="moodResultList"></div>
         <div class="mood-result-actions">
-          <button type="button" class="mood-retry-btn" onclick="moodReset()">Спробувати ще раз</button>
+          <button type="button" class="mood-retry-btn" onclick="moodReset()">Спробувати ще&nbsp;раз</button>
           <button type="button" class="mood-close-btn" onclick="closeMoodModal()">Закрити</button>
         </div>
       </div>
@@ -1874,7 +1874,8 @@
       // початку розділу ДО заміни панелі. Ціль рахуємо самі: якщо банер анонсу ще
       // розгорнутий, він згорнеться під час прокрутки і розділ сховався б під шапку.
       let scrollTarget = section.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
-      if (announceBanner && !announceBanner.classList.contains('collapsed') && scrollTarget > ANNOUNCE_HIDE_THRESHOLD) {
+      // Віднімаємо й залишок висоти банера, який іще згортається (у згорнутого він 0).
+      if (announceBanner && (announceBanner.classList.contains('collapsed') || scrollTarget > ANNOUNCE_HIDE_THRESHOLD)) {
         const bannerStyle = getComputedStyle(announceBanner);
         scrollTarget -= announceBanner.offsetHeight + (parseFloat(bannerStyle.marginTop) || 0) + (parseFloat(bannerStyle.marginBottom) || 0);
       }
