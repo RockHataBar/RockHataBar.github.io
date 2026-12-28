@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-style="afisha">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0XYEN6EYH"></script>
@@ -15,7 +15,7 @@
   <meta name="keywords" content="ROCK HATA, Rock Hata, RockHata, Рок Хата, Рок-Хата, Рокхата, бар Миколаїв, паб Миколаїв, де випити Миколаїв, нічне життя Миколаїв, рок-бар, крафтовий бар, коктейль-бар, пивний бар, бар з живою музикою, бар з концертами, коктейлі Миколаїв, крафтове пиво Миколаїв, настоянки, лікери, віскі коктейлі, джин тонік Миколаїв, шоти Миколаїв, снеки до пива, жива музика Миколаїв, рок концерт Миколаїв, куди піти ввечері Миколаїв, бар для компанії, рок-бар з концертами наживо">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lobster&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lobster&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'Johnson';
@@ -873,6 +873,59 @@
       display: none;
     }
     .radio-status.show { display: block; }
+  </style>
+  <style id="style-afisha">
+    /* Стиль «Афіша» (концертний плакат), обраний голосуванням персоналу 27.12.2026.
+       Вмикається атрибутом data-style="afisha" на <html>. Прибрати атрибут — повернеться попередній вигляд. */
+    html[data-style] .subgroup-nav {
+      background: rgba(10, 10, 11, 0.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px;
+    }
+    html[data-style="afisha"] body { font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif; }
+    html[data-style="afisha"] body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.09;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .73  0 0 0 0 .25  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+    html[data-style="afisha"] .brand-tag { font-weight: 500; letter-spacing: 0.45em; font-size: 12px; }
+    html[data-style="afisha"] .brand-hours,
+    html[data-style="afisha"] .brand-address { font-size: 13px; letter-spacing: 0.04em; }
+    html[data-style="afisha"] .announce-banner { border-style: dashed; border-radius: 4px; }
+    html[data-style="afisha"] .announce-banner img { border-radius: 2px; }
+    html[data-style="afisha"] .announce-banner .announce-label { font-weight: 600; letter-spacing: 0.3em; }
+    html[data-style="afisha"] .announce-banner .announce-title { font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    html[data-style="afisha"] .chip {
+      font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(230, 185, 62, 0.35); border-radius: 3px; padding: 7px 12px;
+    }
+    html[data-style="afisha"] .chip.active { background: var(--gold); color: #14140f; border-color: var(--gold); }
+    html[data-style="afisha"] .mood-cta {
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 14px;
+    }
+    html[data-style="afisha"] .section-title { font-size: 19px; font-weight: 600; letter-spacing: 0.24em; color: var(--gold); }
+    html[data-style="afisha"] .section-title::before,
+    html[data-style="afisha"] .section-title::after {
+      height: 3px; background: repeating-linear-gradient(90deg, var(--gold) 0 7px, transparent 7px 12px);
+    }
+    html[data-style="afisha"] .subgroup-chip { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 13px; }
+    html[data-style="afisha"] .subgroup-title { font-weight: 600; font-size: 15px; letter-spacing: 0.3em; }
+    html[data-style="afisha"] .item-row { border-bottom: 1px dashed rgba(230, 185, 62, 0.3); }
+    html[data-style="afisha"] .item-name {
+      font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif; font-weight: 600;
+      font-size: 21px; line-height: 1.15; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    html[data-style="afisha"] .item-row.is-hit .item-name { font-size: 25px; }
+    html[data-style="afisha"] .item-hit-label { letter-spacing: 0.3em; font-weight: 600; }
+    html[data-style="afisha"] .item-price {
+      display: inline-block; font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif; font-weight: 600;
+      font-size: 15px; letter-spacing: 0.05em; color: #14140f; background: var(--gold);
+      padding: 2px 8px; border-radius: 2px; margin-top: 7px;
+    }
+    html[data-style="afisha"] .item-desc,
+    html[data-style="afisha"] .item-stats,
+    html[data-style="afisha"] .mood-empty { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 14px; }
+    html[data-style="afisha"] .item-photo { border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(230, 185, 62, 0.4); }
+    html[data-style="afisha"] .item-photo img { border-radius: 3px; }
+    html[data-style="afisha"] .site-links a { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
   </style>
 
   <meta name="description" content="ROCK HATA (Рок Хата) — рок-бар з живою музикою у Миколаєві, вул. Захисників Миколаєва 38/1. Коктейлі, крафтове пиво, настоянки, лікери, снеки. Щодня 16:00–23:00.">
