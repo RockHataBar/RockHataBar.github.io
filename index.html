@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-style="afisha">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0XYEN6EYH"></script>
@@ -15,7 +15,7 @@
   <meta name="keywords" content="ROCK HATA, Rock Hata, RockHata, Рок Хата, Рок-Хата, Рокхата, бар Миколаїв, паб Миколаїв, де випити Миколаїв, нічне життя Миколаїв, рок-бар, крафтовий бар, коктейль-бар, пивний бар, бар з живою музикою, бар з концертами, коктейлі Миколаїв, крафтове пиво Миколаїв, настоянки, лікери, віскі коктейлі, джин тонік Миколаїв, шоти Миколаїв, снеки до пива, жива музика Миколаїв, рок концерт Миколаїв, куди піти ввечері Миколаїв, бар для компанії, рок-бар з концертами наживо">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lobster&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lobster&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: 'Johnson';
@@ -569,7 +569,7 @@
 
     /* ================= МОДАЛКА ФОТО ================= */
     #modal {
-      display: none; position: fixed; z-index: 2000; top: 0; left: 0;
+      display: none; position: fixed; z-index: 2200; top: 0; left: 0;
       width: 100%; height: 100%; background: rgba(0,0,0,0.95);
       justify-content: center; align-items: center; cursor: zoom-out;
     }
@@ -873,6 +873,132 @@
       display: none;
     }
     .radio-status.show { display: block; }
+  </style>
+  <style id="style-afisha">
+    /* Стиль «Афіша» (концертний плакат), обраний персоналом: усі написи шрифтом Oswald,
+       ціни на золотих плашках, пунктирні роздільники, легка фактура фону.
+       Вмикається атрибутом data-style="afisha" на <html>; без атрибута — попередній вигляд. */
+    html[data-style="afisha"] body { font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif; }
+    html[data-style="afisha"] body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.09;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .73  0 0 0 0 .25  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* Шапка, анонс, навігація */
+    html[data-style="afisha"] .brand-tag { font-weight: 500; letter-spacing: 0.45em; font-size: 12px; }
+    html[data-style="afisha"] .brand-hours,
+    html[data-style="afisha"] .brand-address { font-size: 13px; letter-spacing: 0.04em; }
+    html[data-style="afisha"] .announce-banner { border-style: dashed; border-radius: 4px; }
+    html[data-style="afisha"] .announce-banner img { border-radius: 2px; }
+    html[data-style="afisha"] .announce-banner .announce-label { font-weight: 600; letter-spacing: 0.3em; }
+    html[data-style="afisha"] .announce-banner .announce-title { font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    html[data-style="afisha"] .chip {
+      font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(230, 185, 62, 0.35); border-radius: 3px; padding: 7px 12px;
+    }
+    html[data-style="afisha"] .chip.active { background: var(--gold); color: #14140f; border-color: var(--gold); }
+    /* Від 768px чіпси центруються; коли вони ширші за екран, центр обрізав першу кнопку. */
+    @media (min-width: 768px) {
+      html[data-style="afisha"] .chips-bar { justify-content: flex-start; }
+      html[data-style="afisha"] .chips-bar > .chip:first-child { margin-left: auto; }
+      html[data-style="afisha"] .chips-bar > .chip:last-child { margin-right: auto; }
+    }
+    /* Стрілки прокрутки чіпсів ширші, а кнопка після прокрутки зупиняється за ними,
+       тож стрілка не накриває текст і рамку кнопки. */
+    html[data-style="afisha"] .chips-fade { width: 44px; }
+    html[data-style="afisha"] .chips-fade-left { background: linear-gradient(to right, var(--nav-bg) 55%, transparent); }
+    html[data-style="afisha"] .chips-fade-right { background: linear-gradient(to left, var(--nav-bg) 55%, transparent); }
+    html[data-style="afisha"] .chips-bar { scroll-padding-left: 44px; scroll-padding-right: 44px; }
+    /* Липка панель підгруп (Лонги/Шоти): у спокої прозора, а коли прилипла під шапкою
+       (клас is-stuck ставить updateSubnavOffset) — темне тло впритул до шапки. */
+    html[data-style="afisha"] .subgroup-nav {
+      margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px;
+    }
+    html[data-style="afisha"] .subgroup-nav.is-stuck {
+      background: rgba(10, 10, 11, 0.92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    /* Від 721px меню вужче за вікно: тло прилиплої панелі продовжуємо тінню на всю ширину.
+       Тінь не займає місця, тож горизонтальної прокрутки не з'являється. */
+    html[data-style="afisha"] .subgroup-nav.is-stuck {
+      box-shadow: 0 0 0 100vmax rgba(10, 10, 11, 0.92); clip-path: inset(0 -100vmax);
+    }
+    html[data-style="afisha"] .mood-cta {
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 14px;
+      text-wrap: balance;
+    }
+    html[data-style="afisha"] .mood-result-actions button { text-wrap: balance; }
+    /* Розмір заголовка плавно росте від 320 до 480px: на вузьких телефонах довгим назвам
+       («Безалкогольні напої») лишається місце на пунктир, і ширший екран ніде не дає коротший. */
+    html[data-style="afisha"] .section-title {
+      font-weight: 600; color: var(--gold);
+      font-size: clamp(16px, calc(16px + 3 * (100vw - 320px) / 160), 19px);
+      letter-spacing: clamp(1.28px, calc(1.28px + 3.28 * (100vw - 320px) / 160), 4.56px);
+      gap: clamp(9px, calc(9px + 2 * (100vw - 320px) / 160), 11px);
+    }
+    /* Пунктир із рисок по 7px, рівномірно розставлених (space): біля тексту завжди повна
+       риска, а на зовнішньому кінці не лишається обрізків. */
+    html[data-style="afisha"] .section-title::before,
+    html[data-style="afisha"] .section-title::after { height: 3px; }
+    html[data-style="afisha"] .section-title::before {
+      background: linear-gradient(90deg, transparent 4px, var(--gold) 4px 11px, transparent 11px) right center / 12px 100% space;
+    }
+    html[data-style="afisha"] .section-title::after {
+      background: linear-gradient(90deg, transparent 1px, var(--gold) 1px 8px, transparent 8px) left center / 12px 100% space;
+    }
+    html[data-style="afisha"] .subgroup-chip { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; font-size: 13px; }
+    html[data-style="afisha"] .subgroup-title { font-weight: 600; font-size: 15px; letter-spacing: 0.3em; }
+    html[data-style="afisha"] .site-links a { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+
+    /* Рядок товару */
+    html[data-style="afisha"] .item-row { border-bottom-color: rgba(230, 185, 62, 0.3); }
+    /* Над хітом уже є суцільна золота лінія — пунктир попереднього рядка над нею зайвий. */
+    html[data-style="afisha"] .item-row:has(+ .item-row.is-hit) { border-bottom-color: transparent; }
+    html[data-style="afisha"] .item-name {
+      font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif; font-weight: 600;
+      font-size: 21px; line-height: 1.15; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    html[data-style="afisha"] .item-row.is-hit .item-name { font-size: 25px; }
+    /* Довга назва ділиться на два рівні рядки, тож позначки міцності не лишаються
+       самі на новому рядку. */
+    html[data-style="afisha"] .item-name { text-wrap: balance; }
+    /* Позначки міцності: крупніші поруч із великими літерами; той самий шрифт, що й раніше,
+       щоб заповнені й порожні позначки брались з одного шрифту. */
+    html[data-style="afisha"] .item-strength {
+      font-family: var(--font-display); font-weight: 700; font-size: 14px; margin-left: 6px; top: -3px; gap: 3px;
+    }
+    html[data-style="afisha"] .item-strength .dot-off { color: rgba(230, 185, 62, 0.45); }
+    html[data-style="afisha"] .item-hit-label { letter-spacing: 0.3em; font-weight: 600; }
+    html[data-style="afisha"] .item-price {
+      display: inline-block; font-family: 'Oswald', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 600; font-size: 15px; letter-spacing: 0.05em;
+      color: #14140f; background: var(--gold); padding: 2px 8px; border-radius: 2px; margin-top: 7px;
+    }
+    html[data-style="afisha"] .item-desc { font-size: 15px; line-height: 1.4; letter-spacing: 0.02em; text-wrap: pretty; }
+    html[data-style="afisha"] .item-stats { font-size: 14px; letter-spacing: 0.03em; }
+    html[data-style="afisha"] .mood-empty { font-size: 15px; }
+
+    /* Фото: рамка сталого розміру 3:4 замість розтягування на висоту тексту.
+       Знімок стоїть по центру у власних пропорціях — не обрізається і не розтягується.
+       Краї знімка плавно переходять у чорне тло рамки: так не видно меж кадру, сірого
+       тла окремих знімків і світлої смуги столу внизу. Заокруглення лишається як було. */
+    html[data-style="afisha"] .item-photo {
+      width: 72px; height: 96px; min-height: 0; align-self: center; background: #000;
+    }
+    html[data-style="afisha"] .item-photo img {
+      inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+      /* clip-path прибирає крайній ряд пікселів, який браузер малює поза маскою. */
+      clip-path: inset(1px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #000 9%, #000 86%, transparent 97%),
+                          linear-gradient(to right, transparent 1%, #000 7%, #000 93%, transparent 99%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 1%, #000 9%, #000 86%, transparent 97%),
+                  linear-gradient(to right, transparent 1%, #000 7%, #000 93%, transparent 99%);
+      mask-composite: intersect;
+    }
+    @media (min-width: 768px) {
+      html[data-style="afisha"] .item-photo { width: 84px; height: 112px; }
+    }
   </style>
 
   <meta name="description" content="ROCK HATA (Рок Хата) — рок-бар з живою музикою у Миколаєві, вул. Захисників Миколаєва 38/1. Коктейлі, крафтове пиво, настоянки, лікери, снеки. Щодня 16:00–23:00.">
@@ -1195,7 +1321,7 @@
     <a href="https://t.me/+ucsSuHhXJedjZjAy" target="_blank" rel="noopener">Telegram</a>
   </footer>
 
-  <div id="modal" onclick="this.style.display='none'; document.body.style.overflow='auto'">
+  <div id="modal" onclick="closeModal()">
     <img id="modal-img" src="" alt="View">
   </div>
 
@@ -1248,7 +1374,7 @@
         <div class="mood-modal-question">Ось що тобі підійде</div>
         <div class="mood-result-list" id="moodResultList"></div>
         <div class="mood-result-actions">
-          <button type="button" class="mood-retry-btn" onclick="moodReset()">Спробувати ще раз</button>
+          <button type="button" class="mood-retry-btn" onclick="moodReset()">Спробувати ще&nbsp;раз</button>
           <button type="button" class="mood-close-btn" onclick="closeMoodModal()">Закрити</button>
         </div>
       </div>
@@ -1351,6 +1477,14 @@
       document.body.style.overflow = 'hidden';
     }
 
+    // Фото може бути відкрите поверх підбору напою — тоді сторінка під ним лишається заблокованою.
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      const otherOpen = ['announceModal', 'moodModal'].some(id => document.getElementById(id).style.display === 'flex');
+      // '' повертає прокрутку зі стилів (overflow-x: hidden у body), а 'auto' її перебивав.
+      document.body.style.overflow = otherOpen ? 'hidden' : '';
+    }
+
     // Клік по банеру анонсу — відкриває афішу на весь екран з кнопками
     // «Перейти» (на пост в Instagram) і «Закрити».
     function openAnnounceModal(trigger) {
@@ -1368,7 +1502,7 @@
 
     function closeAnnounceModal() {
       document.getElementById('announceModal').style.display = 'none';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     // ====== Підбір напою за настроєм ======
@@ -1411,7 +1545,7 @@
 
     function closeMoodModal() {
       document.getElementById('moodModal').style.display = 'none';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     function moodShowStep(stepId) {
@@ -1577,7 +1711,10 @@
     // інакше вона або перекриє чіпси категорій, або "провисне".
     function getHeaderOffset() {
       let height = navbarEl ? navbarEl.offsetHeight : 0;
-      if (announceBanner && !announceBanner.classList.contains('collapsed')) {
+      // Віднімаємо поточну висоту банера завжди: і розгорнутого, і посеред анімації
+      // згортання (згорнутий має висоту й відступи 0), інакше між шапкою і липкою
+      // панеллю на мить відкривається щілина.
+      if (announceBanner) {
         const style = getComputedStyle(announceBanner);
         const marginTop = parseFloat(style.marginTop) || 0;
         const marginBottom = parseFloat(style.marginBottom) || 0;
@@ -1591,8 +1728,13 @@
     }
 
     function updateSubnavOffset() {
+      // У стилі «Афіша» прилипла панель підгруп має тло — тож прилипає впритул до шапки
+      // (на 1px під її нижню рамку), без 16px щілини, крізь яку інакше просвічує меню.
+      const afisha = document.documentElement.dataset.style === 'afisha';
+      const top = getHeaderOffset() - (afisha ? 17 : 0);
       document.querySelectorAll('.subgroup-nav').forEach(subnav => {
-        subnav.style.top = getHeaderOffset() + 'px';
+        subnav.style.top = top + 'px';
+        if (afisha) subnav.classList.toggle('is-stuck', subnav.offsetParent !== null && subnav.getBoundingClientRect().top <= top + 1);
       });
     }
 
@@ -1706,6 +1848,8 @@
           section.classList.add('active', direction === 'right' ? 'slide-from-right' : 'slide-from-left');
         }
       });
+      // Щойно показаний розділ: позначка «прилипла» в його панелі підгруп має бути актуальною.
+      updateSubnavOffset();
 
       mainTabSwitchInProgress = false;
     }
@@ -1727,8 +1871,15 @@
       // Підгрупи різної довжини — якщо спершу підмінити вміст, а тоді
       // скролити, довший попередній скрол миттєво "обрізається" під новий
       // короткий список ще до початку анімації. Тому підіймаємось до
-      // початку розділу ДО заміни панелі.
-      section.scrollIntoView({ block: 'start' });
+      // початку розділу ДО заміни панелі. Ціль рахуємо самі: якщо банер анонсу ще
+      // розгорнутий, він згорнеться під час прокрутки і розділ сховався б під шапку.
+      let scrollTarget = section.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
+      // Віднімаємо й залишок висоти банера, який іще згортається (у згорнутого він 0).
+      if (announceBanner && (announceBanner.classList.contains('collapsed') || scrollTarget > ANNOUNCE_HIDE_THRESHOLD)) {
+        const bannerStyle = getComputedStyle(announceBanner);
+        scrollTarget -= announceBanner.offsetHeight + (parseFloat(bannerStyle.marginTop) || 0) + (parseFloat(bannerStyle.marginBottom) || 0);
+      }
+      window.scrollTo({ top: Math.max(0, scrollTarget) });
 
       section.querySelectorAll('.subgroup-chip').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
@@ -1842,19 +1993,32 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => { updateScrollPadding(); updateSubnavOffset(); });
+    // Банер згортається анімацією 0.5 с; якщо прокрутка зупинилась раніше, офсети
+    // лишились би розрахованими під проміжну висоту шапки.
+    if (announceBanner) {
+      announceBanner.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'max-height') { updateScrollPadding(); updateSubnavOffset(); }
+      });
+    }
 
     updateScrollPadding();
     updateAnnounceVisibility();
     updateSubnavOffset();
 
-    // Esc закриває будь-яку відкриту модалку (фото товару, афіша анонсу, підбір напою).
+    // Висота шапки залежить від веб-шрифтів, які довантажуються вже після цього скрипту:
+    // перераховуємо відступи, коли шрифти готові, інакше розділ ховається під липкою панеллю.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { updateScrollPadding(); updateSubnavOffset(); updateChipsFade(); });
+    }
+
+    // Esc закриває верхню відкриту модалку (фото товару лежить над афішею анонсу і підбором напою).
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const modal = document.getElementById('modal');
       const announceModal = document.getElementById('announceModal');
       const moodModal = document.getElementById('moodModal');
-      if (modal.style.display === 'flex') { modal.style.display = 'none'; document.body.style.overflow = 'auto'; }
-      if (announceModal.style.display === 'flex') closeAnnounceModal();
+      if (modal.style.display === 'flex') { closeModal(); return; }
+      if (announceModal.style.display === 'flex') { closeAnnounceModal(); return; }
       if (moodModal.style.display === 'flex') closeMoodModal();
     });
   </script>
