@@ -98,6 +98,31 @@
       border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; font-weight: 500;
     }
     html[data-style="afisha"] footer { letter-spacing: 0.06em; }
+    /* Заголовки ділимо на рівні рядки: прийменник «у/в/з» і останнє слово не висять самі. */
+    html[data-style="afisha"] :is(h1, h2) { text-wrap: balance; }
+    /* Абзаци й пункти без одного слова на останньому рядку. */
+    html[data-style="afisha"] :is(p, li, .day span) { text-wrap: pretty; }
+    /* Великі літери без виносних елементів: під h1 трохи більше повітря перед лідом. */
+    html[data-style="afisha"] h1 { margin-bottom: 14px; }
+    /* Опис дня — як опис напою в меню: 15px, міжрядковий 1.4. */
+    html[data-style="afisha"] .day span { display: block; line-height: 1.4; }
+    /* Підкреслення не налягає на літери Oswald і не сперечається з текстом. */
+    html[data-style="afisha"] :is(p, .info) a {
+      text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+      text-decoration-color: rgba(230, 185, 62, 0.6);
+    }
+    html[data-style="afisha"] :is(p, .info) a:hover { text-decoration-color: currentColor; }
+    /* Маркери списку золоті, як позначки в меню. */
+    html[data-style="afisha"] li::marker { color: var(--gold); }
+    /* На комп'ютері Oswald 16px дає 100+ знаків у рядку: більший кегль і обмежена ширина абзаців. */
+    @media (min-width: 768px) {
+      html[data-style="afisha"] body { font-size: 18px; }
+      html[data-style="afisha"] .lead { font-size: 20px; }
+      html[data-style="afisha"] .day span { font-size: 16px; }
+      html[data-style="afisha"] :is(.lead, main > p, main > ul) { max-width: 34em; }
+    }
+    /* Картки як анонс у меню: тепле золоте тло (видно фактуру) і чіткий золотий пунктир. */
+    html[data-style="afisha"] :is(.day, .info) { background: rgba(230, 185, 62, 0.06); border-color: rgba(230, 185, 62, 0.75); }
   </style>
   <script type="application/ld+json">
   {
